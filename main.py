@@ -1,18 +1,22 @@
+"""One-line alarm clock review entry."""
+
 import os
 
 REVIEW = (
-    "5 stars: its 6:30 shriek wakes me, Dana in 4B, and her cat — "
-    "three snoozes later we're all up, furious, and weirdly bonded."
+    "Five stars: my 6:30 alarm screams like a smoke detector with a grudge, "
+    "then accepts a snooze tap as hush money for nine minutes."
 )
 
 
-def main():
-    assert 1 <= len(REVIEW) <= 140
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(REVIEW + "\n")
+def main() -> None:
+    assert 1 <= len(REVIEW) <= 140, "review must fit the 140-character cap"
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    entry_path = os.path.join(output_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as handle:
+        handle.write(REVIEW + "\n")
+    os.chmod(entry_path, 0o644)
+    print(REVIEW)
 
 
 if __name__ == "__main__":
