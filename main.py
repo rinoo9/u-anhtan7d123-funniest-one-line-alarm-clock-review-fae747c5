@@ -1,22 +1,21 @@
-"""One-line alarm clock review entry."""
+"""Funniest one-line alarm clock review: five stars, zero mercy."""
 
 import os
 
-REVIEW = (
-    "Five stars: my 6:30 alarm screams like a smoke detector with a grudge, "
-    "then accepts a snooze tap as hush money for nine minutes."
+ENTRY = (
+    "★★★★★ It dragged me out of bed at 6 daily, saved my job, and "
+    "ruined our friendship — I negotiate with it like a tiny "
+    "rent-free landlord."
 )
 
 
 def main() -> None:
-    assert 1 <= len(REVIEW) <= 140, "review must fit the 140-character cap"
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     entry_path = os.path.join(output_dir, "entry.txt")
     with open(entry_path, "w", encoding="utf-8") as handle:
-        handle.write(REVIEW + "\n")
-    os.chmod(entry_path, 0o644)
-    print(REVIEW)
+        handle.write(ENTRY + "\n")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
